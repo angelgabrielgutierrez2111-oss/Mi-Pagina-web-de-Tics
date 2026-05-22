@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio Académico – Tecnologías de la Información y Comunicación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Variables ── */
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --accent: #1a5276;
+      --accent-light: #2e86c1;
+      --accent-soft: #d6eaf8;
+      --gold: #b7860b;
+      --text: #1c2833;
+      --muted: #566573;
+      --radius: 14px;
+      --shadow: 0 6px 28px rgba(26, 82, 118, 0.12);
+      --shadow-hover: 0 12px 40px rgba(26, 82, 118, 0.22);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 10% 0%, #c9e4f8 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 100%, #d5e8f4 0%, transparent 50%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0d3b5e 0%, #1a5276 55%, #1f6591 100%);
+      color: #fff;
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(255,255,255,0.03) 30px,
+          rgba(255,255,255,0.03) 31px
+        );
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #aad4ee;
+      border: 1px solid rgba(170, 212, 238, 0.4);
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    header p.subtitle {
+      font-size: 1rem;
+      color: #aad4ee;
+      font-weight: 300;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Decorative divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 220px;
+      margin: 28px auto 0;
+    }
+    .divider span { flex: 1; height: 1px; background: rgba(170,212,238,0.35); }
+    .divider em { font-style: normal; font-size: 1rem; color: #aad4ee; }
+
+    /* ── Main container ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ── Semester card ── */
+    .semester-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      border-top: 4px solid var(--accent-light);
+    }
+
+    .semester-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .semester-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .card-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+
+    .card-header h2 span {
+      display: block;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2px;
+    }
+
+    .card-body {
+      padding: 28px 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── Submódulo blocks ── */
+    .submodulo {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .submodulo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    .submodulo h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .submodulo img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d6eaf8, #aed6f1);
+      border: 1px solid #d6eaf8;
+      display: block;
+    }
+
+    /* Placeholder tint when image is missing */
+    .submodulo img[src$=".jpg"],
+    .submodulo img[src$=".png"] {
+      background: linear-gradient(135deg, #d6eaf8 0%, #a9cce3 100%);
+    }
+
+    .submodulo p {
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+
+    /* ── Video block (cuarto semestre) ── */
+    .video-wrapper {
+      margin-top: 6px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d1b2a;
+      border: 1px solid #1a5276;
+    }
+
+    .video-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: #fef9f0;
+      border: 1px solid #f0d9a0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* ── Full-width image (fourth semester) ── */
+    .full-img-wrap img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d6eaf8, #aed6f1);
+      border: 1px solid #d6eaf8;
+      display: block;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 620px) {
+      .card-body { grid-template-columns: 1fr; }
+      .submodulo img { height: 160px; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #d6eaf8;
+    }
+
+    footer strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ CABECERA ══════════════════════════ -->
+<header>
+  <div class="header-badge">Portafolio Académico</div>
+  <h1>Tecnologías de la Información<br>y Comunicación</h1>
+  <p class="subtitle">
+    Evidencias y contenidos de aprendizaje por semestre, organizados por submódulos
+    del plan de estudios de la carrera técnica en TIC's. Angel Gabriel Gutierrez Sanchez 6°J
+  </p>
+  <div class="divider">
+    <span></span>
+    <em>✦</em>
+    <span></span>
+  </div>
+</header>
+
+<!-- ══════════════════════════ CONTENIDO PRINCIPAL ══════════════════════════ -->
+<main>
+
+  <!-- ═══════════════════ TERCER SEMESTRE ═══════════════════ -->
+  <div class="semester-card">
+    <div class="card-header">
+      <div class="semester-number">3°</div>
+      <h2>
+        <span>Tercer Semestre</span>
+        Gestión de archivo de texto &amp; Hoja de cálculo
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Submódulo 1 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo I</div>
+        <h3>Gestión de archivo de texto</h3>
+        <img src="img1.png" alt="Gestión de archivo de texto"/>
+        <p>
+          En este submódulo el estudiante adquiere las competencias necesarias para
+          crear, organizar y administrar documentos de texto utilizando procesadores
+          de palabras. Se abordan aspectos como el formato de párrafos, estilos,
+          tablas, combinación de correspondencia y generación de documentos
+          académicos con apego a las normas de presentación institucional.
+        </p>
+      </div>
+
+      <!-- Submódulo 2 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo II</div>
+        <h3>Hoja de cálculo</h3>
+        <img src="img2.png" alt="Hoja de cálculo"/>
+        <p>
+          Este submódulo desarrolla la habilidad para el manejo de hojas de cálculo
+          electrónicas aplicadas a la organización y análisis de información numérica.
+          El alumno aprende a construir fórmulas, aplicar funciones matemáticas,
+          estadísticas y lógicas, así como a representar datos mediante gráficos
+          que faciliten la interpretación de resultados en contextos laborales y académicos.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ CUARTO SEMESTRE ═══════════════════ -->
+  <div class="semester-card">
+    <div class="card-header">
+      <div class="semester-number">4°</div>
+      <h2>
+        <span>Cuarto Semestre</span>
+        Comunidades virtuales &amp; Mantenimiento y redes de cómputo
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Submódulo 1 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo I</div>
+        <h3>Comunidades virtuales</h3>
+        <div class="full-img-wrap">
+          <img src="img3.png" alt="Comunidades virtuales"/>
+        </div>
+        <p>
+          El alumno identifica y participa en entornos de colaboración en línea,
+          reconociendo las dinámicas propias de las comunidades virtuales de
+          aprendizaje y trabajo. Se estudian plataformas educativas, redes
+          profesionales y herramientas de comunicación asíncrona y síncrona,
+          así como la netiqueta y la gestión responsable de la identidad digital.
+        </p>
+        <div class="video-label">▶ Evidencia en video</div>
+        <div class="video-wrapper">
+          <video src="0529.mp4" controls></video>
+        </div>
+      </div>
+
+      <!-- Submódulo 2 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo II</div>
+        <h3>Mantenimiento y redes de cómputo</h3>
+        <img src="img4.jfif" alt="Mantenimiento y redes de cómputo"/>
+        <p>
+          Este submódulo introduce al estudiante en el diagnóstico, mantenimiento
+          preventivo y correctivo de equipos de cómputo, así como en los fundamentos
+          del diseño e instalación de redes locales. Se estudian topologías de red,
+          protocolos de comunicación, direccionamiento IP básico y el uso de
+          herramientas de diagnóstico para garantizar la disponibilidad de los
+          servicios informáticos en una organización.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ QUINTO SEMESTRE ═══════════════════ -->
+  <div class="semester-card">
+    <div class="card-header">
+      <div class="semester-number">5°</div>
+      <h2>
+        <span>Quinto Semestre</span>
+        Sistemas de información &amp; Programación
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Submódulo 1 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo I</div>
+        <h3>Sistemas de información</h3>
+        <img src="img5.png" alt="Sistemas de información"/>
+        <p>
+          El estudiante analiza la estructura y función de los sistemas de
+          información en las organizaciones, comprendiendo cómo los datos son
+          recolectados, procesados y distribuidos para apoyar la toma de decisiones.
+          Se revisan los tipos de sistemas (operacionales, tácticos y estratégicos),
+          así como los componentes tecnológicos y humanos que los integran,
+          y los criterios para evaluar su eficiencia y seguridad.
+        </p>
+      </div>
+
+      <!-- Submódulo 2 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo II</div>
+        <h3>Programación</h3>
+        <img src="img6.png" alt="Programación"/>
+        <p>
+          En este submódulo se sientan las bases de la lógica de programación
+          mediante el uso de un lenguaje estructurado o de alto nivel. El alumno
+          desarrolla algoritmos, diagramas de flujo y programas que resuelven
+          problemas computacionales concretos, aplicando estructuras de control
+          (secuencial, condicional e iterativa), funciones y manejo básico
+          de arreglos, con enfoque en la legibilidad y documentación del código.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SEXTO SEMESTRE ═══════════════════ -->
+  <div class="semester-card">
+    <div class="card-header">
+      <div class="semester-number">6°</div>
+      <h2>
+        <span>Sexto Semestre</span>
+        Páginas web &amp; Diseño digital
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Submódulo 1 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo I</div>
+        <h3>Páginas web</h3>
+        <img src="img7.png" alt="Páginas web"/>
+        <p>
+          El alumno diseña y desarrolla sitios web estáticos y dinámicos aplicando
+          los lenguajes HTML5, CSS3 y nociones de JavaScript. Se abordan los
+          principios de la arquitectura de la información, usabilidad,
+          accesibilidad y diseño responsivo, capacitando al estudiante para
+          crear páginas que cumplan con estándares actuales y sean funcionales
+          en distintos dispositivos y navegadores.
+        </p>
+      </div>
+
+      <!-- Submódulo 2 -->
+      <div class="submodulo">
+        <div class="submodulo-tag">Submódulo II</div>
+        <h3>Diseño digital</h3>
+        <img src="img8.png" alt="Diseño digital"/>
+        <p>
+          Este submódulo capacita al estudiante en el uso de herramientas de
+          edición gráfica y diseño digital para la creación de recursos visuales
+          con fines comunicativos y educativos. Se estudian los principios del
+          diseño (composición, tipografía, color y contraste), así como la
+          producción y optimización de imágenes, infografías y materiales
+          multimedia destinados a entornos digitales y plataformas web.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════ PIE DE PÁGINA ══════════════════════════ -->
+<footer>
+  <p>
+    <strong>Portafolio Académico TIC's</strong> &nbsp;·&nbsp;
+    Tecnologías de la Información y Comunicación &nbsp;·&nbsp;
+    Tercer a Sexto Semestre
+  </p>
+</footer>
+
+</body>
+</html>
